@@ -47,6 +47,7 @@ if(BUILD_TESTING)
     endfunction()
     add_unishop_test(unishop_tests tests/test_main.c)
     add_unishop_test(test_product tests/test_product.c)
+    add_unishop_test(test_cart tests/test_cart.c)
 endif()
 
 if(BUILD_FUZZERS)

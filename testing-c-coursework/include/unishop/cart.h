@@ -16,7 +16,10 @@ typedef struct {
 void us_cart_init(us_cart_t *cart);
 int us_cart_add(us_cart_t *cart, us_product_t *product, int quantity);
 int us_cart_remove(us_cart_t *cart, const char *sku);
+/* Returns 0 for a NULL cart and a negative status for other invalid totals. */
 int64_t us_cart_subtotal(const us_cart_t *cart);
+/* On failure, subtotal is left unchanged. */
+int us_cart_subtotal_checked(const us_cart_t *cart, int64_t *subtotal);
 void us_cart_clear(us_cart_t *cart);
 
 #endif
