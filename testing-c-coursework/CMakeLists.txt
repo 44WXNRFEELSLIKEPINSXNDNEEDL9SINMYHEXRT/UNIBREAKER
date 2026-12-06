@@ -49,6 +49,10 @@ if(BUILD_TESTING)
     add_unishop_test(test_product tests/test_product.c)
     add_unishop_test(test_cart tests/test_cart.c)
     add_unishop_test(test_pricing tests/test_pricing.c)
+    add_unishop_test(test_order tests/test_order.c)
+    add_test(NAME unishop_cli_smoke COMMAND unishop_cli)
+    set_tests_properties(unishop_cli_smoke PROPERTIES PASS_REGULAR_EXPRESSION
+                         "order=1 total=6498 status=0")
 endif()
 
 if(BUILD_FUZZERS)
