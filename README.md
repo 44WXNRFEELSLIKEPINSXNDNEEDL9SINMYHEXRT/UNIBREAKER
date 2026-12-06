@@ -27,7 +27,7 @@ podman run --rm --network=none --userns=keep-id --security-opt label=disable \
 
 ### Сравнение двух ревизий
 
-Выполните из корня проекта UniShop.
+Выполните из корня репозитория.
 
 ```bash
 baseline=$(mktemp -d)
