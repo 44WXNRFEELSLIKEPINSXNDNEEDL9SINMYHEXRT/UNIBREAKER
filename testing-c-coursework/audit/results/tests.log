@@ -1,0 +1,238 @@
+Internal ctest changing into directory: /tmp/unishop-audit.8st2WE/cov
+UpdateCTestConfiguration  from :/tmp/unishop-audit.8st2WE/cov/DartConfiguration.tcl
+Parse Config file:/tmp/unishop-audit.8st2WE/cov/DartConfiguration.tcl
+UpdateCTestConfiguration  from :/tmp/unishop-audit.8st2WE/cov/DartConfiguration.tcl
+Parse Config file:/tmp/unishop-audit.8st2WE/cov/DartConfiguration.tcl
+Test project /tmp/unishop-audit.8st2WE/cov
+Constructing a list of tests
+Done constructing a list of tests
+Updating test list for fixtures
+Added 0 tests to meet fixture requirements
+Checking test dependency graph...
+Checking test dependency graph end
+test 1
+      Start  1: unishop_tests
+
+1: Test command: /tmp/unishop-audit.8st2WE/cov/unishop_tests
+1: Working Directory: /tmp/unishop-audit.8st2WE/cov
+1: Test timeout computed to be: 1500
+1: [PASS] test_product_regular_initialization
+1: [PASS] test_regular_cart_subtotal
+1: [PASS] test_regular_total
+1: 3 tests, 0 failures
+ 1/10 Test  #1: unishop_tests ....................   Passed    0.00 sec
+test 2
+      Start  2: test_product
+
+2: Test command: /tmp/unishop-audit.8st2WE/cov/test_product
+2: Working Directory: /tmp/unishop-audit.8st2WE/cov
+2: Test timeout computed to be: 1500
+2: [PASS] uppercase
+2: [PASS] trim and uppercase
+2: [PASS] trim form feed
+2: [PASS] trim vertical tab
+2: [PASS] empty
+2: [PASS] whitespace
+2: [PASS] exact capacity
+2: [PASS] beyond capacity
+2: [PASS] test_name_boundary
+2: [PASS] test_product_arguments
+2: [PASS] test_negative_price
+2: [PASS] test_reserve_all_stock
+2: [PASS] test_release_bounds
+2: [PASS] test_stock_arguments
+2: 14 tests, 0 failures
+ 2/10 Test  #2: test_product .....................   Passed    0.00 sec
+test 3
+      Start  3: test_cart
+
+3: Test command: /tmp/unishop-audit.8st2WE/cov/test_cart
+3: Working Directory: /tmp/unishop-audit.8st2WE/cov
+3: Test timeout computed to be: 1500
+3: [PASS] test_add_duplicate
+3: [PASS] test_cart_capacity
+3: [PASS] test_remove_idempotent
+3: [PASS] test_quantity_overflow
+3: [PASS] int64 subtotal
+3: [PASS] zero quantity
+3: [PASS] exact maximum
+3: [PASS] multiply overflow
+3: [PASS] addition overflow
+3: [PASS] test_cart_rejects_bad_arguments
+3: [PASS] test_cart_rejects_invalid_structure
+3: 11 tests, 0 failures
+ 3/10 Test  #3: test_cart ........................   Passed    0.00 sec
+test 4
+      Start  4: test_pricing
+
+4: Test command: /tmp/unishop-audit.8st2WE/cov/test_pricing
+4: Working Directory: /tmp/unishop-audit.8st2WE/cov
+4: Test timeout computed to be: 1500
+4: [PASS] below SAVE10
+4: [PASS] at SAVE10
+4: [PASS] SAVE10 half-up
+4: [PASS] FIXED5 clamp
+4: [PASS] FIXED5 with VIP
+4: [PASS] unknown coupon
+4: [PASS] VIP half-up
+4: [PASS] VIP exact half
+4: [PASS] nonzero VIP
+4: [PASS] below free shipping
+4: [PASS] at free shipping
+4: [PASS] half-cent tax
+4: [PASS] below half-cent tax
+4: [PASS] tax maximum
+4: [PASS] negative tax
+4: [PASS] tax above maximum
+4: [PASS] exact maximum
+4: [PASS] total overflow
+4: [PASS] test_pricing_arguments
+4: [PASS] test_subtotal_failure_propagates
+4: 20 tests, 0 failures
+ 4/10 Test  #4: test_pricing .....................   Passed    0.00 sec
+test 5
+      Start  5: test_order
+
+5: Test command: /tmp/unishop-audit.8st2WE/cov/test_order
+5: Working Directory: /tmp/unishop-audit.8st2WE/cov
+5: Test timeout computed to be: 1500
+5: [PASS] NEW pay
+5: [PASS] NEW ship
+5: [PASS] NEW cancel
+5: [PASS] PAID pay
+5: [PASS] PAID ship
+5: [PASS] PAID cancel
+5: [PASS] SHIPPED pay
+5: [PASS] SHIPPED ship
+5: [PASS] SHIPPED cancel
+5: [PASS] CANCELLED pay
+5: [PASS] CANCELLED ship
+5: [PASS] CANCELLED cancel
+5: [PASS] test_order_arguments
+5: [PASS] integration_checkout_pay_and_ship
+5: [PASS] integration_reservation_rolls_back
+5: [PASS] integration_pricing_failure_does_not_reserve
+5: [PASS] integration_snapshot_and_cancel
+5: [PASS] integration_cancel_rolls_back_on_restock_failure
+5: 18 tests, 0 failures
+ 5/10 Test  #5: test_order .......................   Passed    0.00 sec
+test 6
+      Start  6: test_auth
+
+6: Test command: /tmp/unishop-audit.8st2WE/cov/test_auth
+6: Working Directory: /tmp/unishop-audit.8st2WE/cov
+6: Test timeout computed to be: 1500
+6: [PASS] seven characters
+6: [PASS] eight characters
+6: [PASS] letters only
+6: [PASS] digits only
+6: [PASS] letter and digit
+6: [PASS] empty password
+6: [PASS] test_registration_normalizes_and_rejects_duplicate
+6: [PASS] test_registration_bounds
+6: [PASS] test_unique_salts_for_same_password
+6: [PASS] test_fifth_failure_and_recovery
+6: [PASS] test_success_before_lock_resets_counter
+6: [PASS] test_failed_login_is_silent
+6: [PASS] integration_registration_reset_and_login
+6: [PASS] test_reset_expiry_and_reissue
+6: [PASS] test_token_output_and_deadline_bounds
+6: [PASS] test_auth_arguments
+6: 16 tests, 0 failures
+ 6/10 Test  #6: test_auth ........................   Passed    5.19 sec
+test 7
+      Start  7: test_storage
+
+7: Test command: /tmp/unishop-audit.8st2WE/cov/test_storage
+7: Working Directory: /tmp/unishop-audit.8st2WE/cov
+7: Test timeout computed to be: 1500
+7: [PASS] test_repository_capacity_and_replacement
+7: [PASS] zero search capacity
+7: [PASS] one result slot
+7: [PASS] exact search capacity
+7: [PASS] search no match
+7: [PASS] search empty query
+7: [PASS] test_repository_arguments
+7: [PASS] test_repository_invalid_products
+7: [PASS] integration_storage_round_trip
+7: [PASS] invalid magic
+7: [PASS] unknown version
+7: [PASS] out of range count
+7: [PASS] short header
+7: [PASS] short length field
+7: [PASS] short record
+7: [PASS] length underflow
+7: [PASS] length overflow
+7: [PASS] empty SKU
+7: [PASS] oversize SKU
+7: [PASS] oversize name
+7: [PASS] length disagrees
+7: [PASS] embedded null
+7: [PASS] price out of range
+7: [PASS] stock out of range
+7: [PASS] noncanonical SKU
+7: [PASS] trailing byte
+7: [PASS] integration_storage_rejects_duplicate_records
+7: [PASS] integration_failed_save_preserves_previous_file
+7: [PASS] test_storage_io_errors
+7: 29 tests, 0 failures
+ 7/10 Test  #7: test_storage .....................   Passed    0.01 sec
+test 8
+      Start  8: test_import
+
+8: Test command: /tmp/unishop-audit.8st2WE/cov/test_import
+8: Working Directory: /tmp/unishop-audit.8st2WE/cov
+8: Test timeout computed to be: 1500
+8: [PASS] simple import
+8: [PASS] trim and CRLF
+8: [PASS] empty name
+8: [PASS] numeric maximum
+8: [PASS] price out of range
+8: [PASS] stock out of range
+8: [PASS] negative quantity
+8: [PASS] negative price
+8: [PASS] empty price
+8: [PASS] empty stock
+8: [PASS] wrong separator count
+8: [PASS] extra field
+8: [PASS] trailing junk
+8: [PASS] embedded line break
+8: [PASS] empty SKU
+8: [PASS] empty line
+8: [PASS] bare newline
+8: [PASS] test_import_arguments_and_length
+8: [PASS] test_import_requires_text_fields_within_bounds
+8: 19 tests, 0 failures
+ 8/10 Test  #8: test_import ......................   Passed    0.00 sec
+test 9
+      Start  9: test_files
+
+9: Test command: /tmp/unishop-audit.8st2WE/cov/test_files
+9: Working Directory: /tmp/unishop-audit.8st2WE/cov
+9: Test timeout computed to be: 1500
+9: [PASS] integration_import_repository_and_csv
+9: [PASS] test_csv_escaping
+9: [PASS] empty filename
+9: [PASS] self directory entry
+9: [PASS] parent directory entry
+9: [PASS] multiple components
+9: [PASS] backslash separator
+9: [PASS] absolute filename
+9: [PASS] test_export_does_not_follow_destination_symlink
+9: [PASS] test_export_io_failures
+9: [PASS] integration_binary_backup
+9: [PASS] integration_failed_backup_preserves_destination
+9: 12 tests, 0 failures
+ 9/10 Test  #9: test_files .......................   Passed    0.01 sec
+test 10
+      Start 10: unishop_cli_smoke
+
+10: Test command: /tmp/unishop-audit.8st2WE/cov/unishop_cli
+10: Working Directory: /tmp/unishop-audit.8st2WE/cov
+10: Test timeout computed to be: 1500
+10: order=1 total=6498 status=0
+10/10 Test #10: unishop_cli_smoke ................   Passed    0.00 sec
+
+100% tests passed, 0 tests failed out of 10
+
+Total Test time (real) =   5.26 sec

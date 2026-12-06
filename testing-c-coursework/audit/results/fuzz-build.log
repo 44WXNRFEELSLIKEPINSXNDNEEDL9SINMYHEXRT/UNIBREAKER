@@ -1,0 +1,26 @@
+-- The C compiler identification is Clang 14.0.6
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/clang - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Found OpenSSL: /usr/lib/x86_64-linux-gnu/libcrypto.so (found version "3.0.22") found components: Crypto
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /tmp/unishop-audit.9tk37X/fuzz
+[  7%] Building C object CMakeFiles/unishop.dir/src/product.c.o
+[ 15%] Building C object CMakeFiles/unishop.dir/src/cart.c.o
+[ 23%] Building C object CMakeFiles/unishop.dir/src/pricing.c.o
+[ 30%] Building C object CMakeFiles/unishop.dir/src/auth.c.o
+[ 38%] Building C object CMakeFiles/unishop.dir/src/order.c.o
+[ 46%] Building C object CMakeFiles/unishop.dir/src/files.c.o
+[ 53%] Building C object CMakeFiles/unishop.dir/src/file_io.c.o
+[ 61%] Building C object CMakeFiles/unishop.dir/src/storage.c.o
+[ 69%] Linking C static library libunishop.a
+[ 69%] Built target unishop
+[ 76%] Building C object CMakeFiles/unishop_cli.dir/src/main.c.o
+[ 84%] Building C object CMakeFiles/fuzz_import.dir/fuzz/fuzz_import.c.o
+[ 92%] Linking C executable unishop_cli
+[100%] Linking C executable fuzz_import
+[100%] Built target unishop_cli
+[100%] Built target fuzz_import

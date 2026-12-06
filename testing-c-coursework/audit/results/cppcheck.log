@@ -1,0 +1,30 @@
+Checking src/auth.c ...
+1/9 files checked 24% done
+Checking src/cart.c ...
+2/9 files checked 34% done
+Checking src/file_io.c ...
+3/9 files checked 38% done
+Checking src/files.c ...
+4/9 files checked 56% done
+Checking src/main.c ...
+5/9 files checked 57% done
+Checking src/order.c ...
+6/9 files checked 66% done
+Checking src/pricing.c ...
+7/9 files checked 70% done
+Checking src/product.c ...
+src/product.c:21:16: style: Condition 'length==0' is always true [knownConditionTrueFalse]
+    if (length == 0) {
+               ^
+src/product.c:17:16: note: Assuming that condition 'end>input' is not redundant
+    while (end > input && is_space(end[-1])) {
+               ^
+src/product.c:20:27: note: Assignment 'length=(unsigned long)(end-input)', assigned value is less than 1
+    const size_t length = (size_t)(end - input);
+                          ^
+src/product.c:21:16: note: Condition 'length==0' is always true
+    if (length == 0) {
+               ^
+8/9 files checked 78% done
+Checking src/storage.c ...
+9/9 files checked 100% done

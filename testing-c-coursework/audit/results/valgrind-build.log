@@ -1,0 +1,50 @@
+-- The C compiler identification is GNU 12.2.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/gcc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Found OpenSSL: /usr/lib/x86_64-linux-gnu/libcrypto.so (found version "3.0.22") found components: Crypto
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /tmp/unishop-audit.DIqfcE/plain
+[  3%] Building C object CMakeFiles/unishop.dir/src/cart.c.o
+[  6%] Building C object CMakeFiles/unishop.dir/src/product.c.o
+[ 10%] Building C object CMakeFiles/unishop.dir/src/auth.c.o
+[ 13%] Building C object CMakeFiles/unishop.dir/src/pricing.c.o
+[ 20%] Building C object CMakeFiles/unishop.dir/src/storage.c.o
+[ 20%] Building C object CMakeFiles/unishop.dir/src/order.c.o
+[ 24%] Building C object CMakeFiles/unishop.dir/src/files.c.o
+[ 27%] Building C object CMakeFiles/unishop.dir/src/file_io.c.o
+[ 31%] Linking C static library libunishop.a
+[ 31%] Built target unishop
+[ 34%] Building C object CMakeFiles/unishop_cli.dir/src/main.c.o
+[ 37%] Building C object CMakeFiles/test_product.dir/tests/test_product.c.o
+[ 41%] Building C object CMakeFiles/unishop_tests.dir/tests/test_main.c.o
+[ 44%] Building C object CMakeFiles/test_cart.dir/tests/test_cart.c.o
+[ 51%] Building C object CMakeFiles/test_order.dir/tests/test_order.c.o
+[ 55%] Building C object CMakeFiles/test_auth.dir/tests/test_auth.c.o
+[ 55%] Building C object CMakeFiles/test_storage.dir/tests/test_storage.c.o
+[ 62%] Building C object CMakeFiles/test_import.dir/tests/test_import.c.o
+[ 62%] Building C object CMakeFiles/test_pricing.dir/tests/test_pricing.c.o
+[ 65%] Building C object CMakeFiles/test_files.dir/tests/test_files.c.o
+[ 68%] Linking C executable unishop_cli
+[ 72%] Linking C executable unishop_tests
+[ 75%] Linking C executable test_import
+[ 79%] Linking C executable test_order
+[ 82%] Linking C executable test_product
+[ 86%] Linking C executable test_files
+[ 89%] Linking C executable test_pricing
+[ 93%] Linking C executable test_cart
+[ 96%] Linking C executable test_storage
+[100%] Linking C executable test_auth
+[100%] Built target unishop_tests
+[100%] Built target unishop_cli
+[100%] Built target test_import
+[100%] Built target test_order
+[100%] Built target test_pricing
+[100%] Built target test_cart
+[100%] Built target test_product
+[100%] Built target test_files
+[100%] Built target test_storage
+[100%] Built target test_auth

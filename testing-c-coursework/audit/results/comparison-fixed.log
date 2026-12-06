@@ -1,0 +1,9 @@
+[PASS] test_sku_normalization
+[PASS] test_exact_stock_reservation
+[PASS] test_cart_duplicate_is_added
+[PASS] test_absent_removal_is_successful
+[PASS] test_coupon_threshold
+[PASS] test_shipping_threshold
+[PASS] test_half_up_tax
+[PASS] test_failed_checkout_does_not_change_stock
+8 tests, 0 failures

@@ -1,0 +1,27 @@
+Internal ctest changing into directory: /tmp/tmp.8ac0MAGYfc/cov
+UpdateCTestConfiguration  from :/tmp/tmp.8ac0MAGYfc/cov/DartConfiguration.tcl
+Parse Config file:/tmp/tmp.8ac0MAGYfc/cov/DartConfiguration.tcl
+UpdateCTestConfiguration  from :/tmp/tmp.8ac0MAGYfc/cov/DartConfiguration.tcl
+Parse Config file:/tmp/tmp.8ac0MAGYfc/cov/DartConfiguration.tcl
+Test project /tmp/tmp.8ac0MAGYfc/cov
+Constructing a list of tests
+Done constructing a list of tests
+Updating test list for fixtures
+Added 0 tests to meet fixture requirements
+Checking test dependency graph...
+Checking test dependency graph end
+test 1
+    Start 1: unishop_tests
+
+1: Test command: /tmp/tmp.8ac0MAGYfc/cov/unishop_tests
+1: Working Directory: /tmp/tmp.8ac0MAGYfc/cov
+1: Test timeout computed to be: 1500
+1: [PASS] test_product_regular_initialization
+1: [PASS] test_regular_cart_subtotal
+1: [PASS] test_regular_total
+1: 3 tests, 0 failures
+1/1 Test #1: unishop_tests ....................   Passed    0.00 sec
+
+100% tests passed, 0 tests failed out of 1
+
+Total Test time (real) =   0.00 sec

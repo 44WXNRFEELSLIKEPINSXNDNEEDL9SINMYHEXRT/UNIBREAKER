@@ -1,0 +1,32 @@
+scan-build: Using '/usr/lib/llvm-14/bin/clang' for static analysis
+-- The C compiler identification is GNU 12.2.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/share/clang/scan-build-14/libexec/ccc-analyzer - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /tmp/tmp.8ac0MAGYfc/static
+scan-build: Analysis run complete.
+scan-build: Removing directory '/tmp/tmp.8ac0MAGYfc/analysis/2026-12-06-162617-4-1' because it contains no reports.
+scan-build: No bugs found.
+scan-build: Using '/usr/lib/llvm-14/bin/clang' for static analysis
+[  8%] Building C object CMakeFiles/unishop.dir/src/product.c.o
+[ 16%] Building C object CMakeFiles/unishop.dir/src/cart.c.o
+[ 33%] Building C object CMakeFiles/unishop.dir/src/auth.c.o
+[ 33%] Building C object CMakeFiles/unishop.dir/src/pricing.c.o
+[ 41%] Building C object CMakeFiles/unishop.dir/src/order.c.o
+[ 50%] Building C object CMakeFiles/unishop.dir/src/storage.c.o
+[ 58%] Building C object CMakeFiles/unishop.dir/src/files.c.o
+[ 66%] Linking C static library libunishop.a
+[ 66%] Built target unishop
+[ 83%] Building C object CMakeFiles/unishop_cli.dir/src/main.c.o
+[ 83%] Building C object CMakeFiles/unishop_tests.dir/tests/test_main.c.o
+[ 91%] Linking C executable unishop_cli
+[100%] Linking C executable unishop_tests
+[100%] Built target unishop_cli
+[100%] Built target unishop_tests
+scan-build: Analysis run complete.
+scan-build: Removing directory '/tmp/tmp.8ac0MAGYfc/analysis/2026-12-06-162618-51-1' because it contains no reports.
+scan-build: No bugs found.

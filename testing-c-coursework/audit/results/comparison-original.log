@@ -1,0 +1,17 @@
+/home/kill_the_lights/coursework/testing-c-coursework/tests/audit_baseline.c:9: assertion failed: strcmp(("BOOK"), (product.sku)) == 0
+/home/kill_the_lights/coursework/testing-c-coursework/tests/audit_baseline.c:14: assertion failed: (long long)(US_OK) == (long long)(us_product_reserve(&product, 1))
+/home/kill_the_lights/coursework/testing-c-coursework/tests/audit_baseline.c:23: assertion failed: (long long)(3) == (long long)(cart.lines[0].quantity)
+/home/kill_the_lights/coursework/testing-c-coursework/tests/audit_baseline.c:28: assertion failed: (long long)(US_OK) == (long long)(us_cart_remove(&cart, "BOOK"))
+/home/kill_the_lights/coursework/testing-c-coursework/tests/audit_baseline.c:38: assertion failed: (long long)(9000) == (long long)(price.total)
+/home/kill_the_lights/coursework/testing-c-coursework/tests/audit_baseline.c:47: assertion failed: (long long)(5000) == (long long)(price.total)
+/home/kill_the_lights/coursework/testing-c-coursework/tests/audit_baseline.c:56: assertion failed: (long long)(1) == (long long)(price.tax)
+/home/kill_the_lights/coursework/testing-c-coursework/tests/audit_baseline.c:67: assertion failed: (long long)(4) == (long long)(first.stock)
+[FAIL] test_sku_normalization
+[FAIL] test_exact_stock_reservation
+[FAIL] test_cart_duplicate_is_added
+[FAIL] test_absent_removal_is_successful
+[FAIL] test_coupon_threshold
+[FAIL] test_shipping_threshold
+[FAIL] test_half_up_tax
+[FAIL] test_failed_checkout_does_not_change_stock
+8 tests, 8 failures
