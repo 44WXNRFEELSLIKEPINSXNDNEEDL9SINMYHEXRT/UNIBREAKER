@@ -1,0 +1,302 @@
+=== test_auth ===
+==262== Memcheck, a memory error detector
+==262== Copyright (C) 2002-2022, and GNU GPL'd, by Julian Seward et al.
+==262== Using Valgrind-3.19.0 and LibVEX; rerun with -h for copyright info
+==262== Command: /tmp/unishop-audit.DIqfcE/plain/test_auth
+==262==
+[PASS] seven characters
+[PASS] eight characters
+[PASS] letters only
+[PASS] digits only
+[PASS] letter and digit
+[PASS] empty password
+[PASS] test_registration_normalizes_and_rejects_duplicate
+[PASS] test_registration_bounds
+[PASS] test_unique_salts_for_same_password
+[PASS] test_fifth_failure_and_recovery
+[PASS] test_success_before_lock_resets_counter
+[PASS] test_failed_login_is_silent
+[PASS] integration_registration_reset_and_login
+[PASS] test_reset_expiry_and_reissue
+[PASS] test_token_output_and_deadline_bounds
+[PASS] test_auth_arguments
+16 tests, 0 failures
+==262==
+==262== HEAP SUMMARY:
+==262==     in use at exit: 0 bytes in 0 blocks
+==262==   total heap usage: 62,407,321 allocs, 62,407,321 frees, 6,989,476,051 bytes allocated
+==262==
+==262== All heap blocks were freed -- no leaks are possible
+==262==
+==262== For lists of detected and suppressed errors, rerun with: -s
+==262== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+=== test_cart ===
+==264== Memcheck, a memory error detector
+==264== Copyright (C) 2002-2022, and GNU GPL'd, by Julian Seward et al.
+==264== Using Valgrind-3.19.0 and LibVEX; rerun with -h for copyright info
+==264== Command: /tmp/unishop-audit.DIqfcE/plain/test_cart
+==264==
+[PASS] test_add_duplicate
+[PASS] test_cart_capacity
+[PASS] test_remove_idempotent
+[PASS] test_quantity_overflow
+[PASS] int64 subtotal
+[PASS] zero quantity
+[PASS] exact maximum
+[PASS] multiply overflow
+[PASS] addition overflow
+[PASS] test_cart_rejects_bad_arguments
+[PASS] test_cart_rejects_invalid_structure
+11 tests, 0 failures
+==264==
+==264== HEAP SUMMARY:
+==264==     in use at exit: 0 bytes in 0 blocks
+==264==   total heap usage: 1 allocs, 1 frees, 4,096 bytes allocated
+==264==
+==264== All heap blocks were freed -- no leaks are possible
+==264==
+==264== For lists of detected and suppressed errors, rerun with: -s
+==264== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+=== test_files ===
+==266== Memcheck, a memory error detector
+==266== Copyright (C) 2002-2022, and GNU GPL'd, by Julian Seward et al.
+==266== Using Valgrind-3.19.0 and LibVEX; rerun with -h for copyright info
+==266== Command: /tmp/unishop-audit.DIqfcE/plain/test_files
+==266==
+[PASS] integration_import_repository_and_csv
+[PASS] test_csv_escaping
+[PASS] empty filename
+[PASS] self directory entry
+[PASS] parent directory entry
+[PASS] multiple components
+[PASS] backslash separator
+[PASS] absolute filename
+[PASS] test_export_does_not_follow_destination_symlink
+[PASS] test_export_io_failures
+[PASS] integration_binary_backup
+[PASS] integration_failed_backup_preserves_destination
+12 tests, 0 failures
+==266==
+==266== HEAP SUMMARY:
+==266==     in use at exit: 0 bytes in 0 blocks
+==266==   total heap usage: 63 allocs, 63 frees, 106,590 bytes allocated
+==266==
+==266== All heap blocks were freed -- no leaks are possible
+==266==
+==266== For lists of detected and suppressed errors, rerun with: -s
+==266== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+=== test_import ===
+==268== Memcheck, a memory error detector
+==268== Copyright (C) 2002-2022, and GNU GPL'd, by Julian Seward et al.
+==268== Using Valgrind-3.19.0 and LibVEX; rerun with -h for copyright info
+==268== Command: /tmp/unishop-audit.DIqfcE/plain/test_import
+==268==
+[PASS] simple import
+[PASS] trim and CRLF
+[PASS] empty name
+[PASS] numeric maximum
+[PASS] price out of range
+[PASS] stock out of range
+[PASS] negative quantity
+[PASS] negative price
+[PASS] empty price
+[PASS] empty stock
+[PASS] wrong separator count
+[PASS] extra field
+[PASS] trailing junk
+[PASS] embedded line break
+[PASS] empty SKU
+[PASS] empty line
+[PASS] bare newline
+[PASS] test_import_arguments_and_length
+[PASS] test_import_requires_text_fields_within_bounds
+19 tests, 0 failures
+==268==
+==268== HEAP SUMMARY:
+==268==     in use at exit: 0 bytes in 0 blocks
+==268==   total heap usage: 1 allocs, 1 frees, 4,096 bytes allocated
+==268==
+==268== All heap blocks were freed -- no leaks are possible
+==268==
+==268== For lists of detected and suppressed errors, rerun with: -s
+==268== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+=== test_order ===
+==270== Memcheck, a memory error detector
+==270== Copyright (C) 2002-2022, and GNU GPL'd, by Julian Seward et al.
+==270== Using Valgrind-3.19.0 and LibVEX; rerun with -h for copyright info
+==270== Command: /tmp/unishop-audit.DIqfcE/plain/test_order
+==270==
+[PASS] NEW pay
+[PASS] NEW ship
+[PASS] NEW cancel
+[PASS] PAID pay
+[PASS] PAID ship
+[PASS] PAID cancel
+[PASS] SHIPPED pay
+[PASS] SHIPPED ship
+[PASS] SHIPPED cancel
+[PASS] CANCELLED pay
+[PASS] CANCELLED ship
+[PASS] CANCELLED cancel
+[PASS] test_order_arguments
+[PASS] integration_checkout_pay_and_ship
+[PASS] integration_reservation_rolls_back
+[PASS] integration_pricing_failure_does_not_reserve
+[PASS] integration_snapshot_and_cancel
+[PASS] integration_cancel_rolls_back_on_restock_failure
+18 tests, 0 failures
+==270==
+==270== HEAP SUMMARY:
+==270==     in use at exit: 0 bytes in 0 blocks
+==270==   total heap usage: 1 allocs, 1 frees, 4,096 bytes allocated
+==270==
+==270== All heap blocks were freed -- no leaks are possible
+==270==
+==270== For lists of detected and suppressed errors, rerun with: -s
+==270== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+=== test_pricing ===
+==272== Memcheck, a memory error detector
+==272== Copyright (C) 2002-2022, and GNU GPL'd, by Julian Seward et al.
+==272== Using Valgrind-3.19.0 and LibVEX; rerun with -h for copyright info
+==272== Command: /tmp/unishop-audit.DIqfcE/plain/test_pricing
+==272==
+[PASS] below SAVE10
+[PASS] at SAVE10
+[PASS] SAVE10 half-up
+[PASS] FIXED5 clamp
+[PASS] FIXED5 with VIP
+[PASS] unknown coupon
+[PASS] VIP half-up
+[PASS] VIP exact half
+[PASS] nonzero VIP
+[PASS] below free shipping
+[PASS] at free shipping
+[PASS] half-cent tax
+[PASS] below half-cent tax
+[PASS] tax maximum
+[PASS] negative tax
+[PASS] tax above maximum
+[PASS] exact maximum
+[PASS] total overflow
+[PASS] test_pricing_arguments
+[PASS] test_subtotal_failure_propagates
+20 tests, 0 failures
+==272==
+==272== HEAP SUMMARY:
+==272==     in use at exit: 0 bytes in 0 blocks
+==272==   total heap usage: 1 allocs, 1 frees, 4,096 bytes allocated
+==272==
+==272== All heap blocks were freed -- no leaks are possible
+==272==
+==272== For lists of detected and suppressed errors, rerun with: -s
+==272== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+=== test_product ===
+==274== Memcheck, a memory error detector
+==274== Copyright (C) 2002-2022, and GNU GPL'd, by Julian Seward et al.
+==274== Using Valgrind-3.19.0 and LibVEX; rerun with -h for copyright info
+==274== Command: /tmp/unishop-audit.DIqfcE/plain/test_product
+==274==
+[PASS] uppercase
+[PASS] trim and uppercase
+[PASS] trim form feed
+[PASS] trim vertical tab
+[PASS] empty
+[PASS] whitespace
+[PASS] exact capacity
+[PASS] beyond capacity
+[PASS] test_name_boundary
+[PASS] test_product_arguments
+[PASS] test_negative_price
+[PASS] test_reserve_all_stock
+[PASS] test_release_bounds
+[PASS] test_stock_arguments
+14 tests, 0 failures
+==274==
+==274== HEAP SUMMARY:
+==274==     in use at exit: 0 bytes in 0 blocks
+==274==   total heap usage: 1 allocs, 1 frees, 4,096 bytes allocated
+==274==
+==274== All heap blocks were freed -- no leaks are possible
+==274==
+==274== For lists of detected and suppressed errors, rerun with: -s
+==274== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+=== test_storage ===
+==276== Memcheck, a memory error detector
+==276== Copyright (C) 2002-2022, and GNU GPL'd, by Julian Seward et al.
+==276== Using Valgrind-3.19.0 and LibVEX; rerun with -h for copyright info
+==276== Command: /tmp/unishop-audit.DIqfcE/plain/test_storage
+==276==
+[PASS] test_repository_capacity_and_replacement
+[PASS] zero search capacity
+[PASS] one result slot
+[PASS] exact search capacity
+[PASS] search no match
+[PASS] search empty query
+[PASS] test_repository_arguments
+[PASS] test_repository_invalid_products
+[PASS] integration_storage_round_trip
+[PASS] invalid magic
+[PASS] unknown version
+[PASS] out of range count
+[PASS] short header
+[PASS] short length field
+[PASS] short record
+[PASS] length underflow
+[PASS] length overflow
+[PASS] empty SKU
+[PASS] oversize SKU
+[PASS] oversize name
+[PASS] length disagrees
+[PASS] embedded null
+[PASS] price out of range
+[PASS] stock out of range
+[PASS] noncanonical SKU
+[PASS] trailing byte
+[PASS] integration_storage_rejects_duplicate_records
+[PASS] integration_failed_save_preserves_previous_file
+[PASS] test_storage_io_errors
+29 tests, 0 failures
+==276==
+==276== HEAP SUMMARY:
+==276==     in use at exit: 0 bytes in 0 blocks
+==276==   total heap usage: 99 allocs, 99 frees, 214,801 bytes allocated
+==276==
+==276== All heap blocks were freed -- no leaks are possible
+==276==
+==276== For lists of detected and suppressed errors, rerun with: -s
+==276== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+=== unishop_tests ===
+==278== Memcheck, a memory error detector
+==278== Copyright (C) 2002-2022, and GNU GPL'd, by Julian Seward et al.
+==278== Using Valgrind-3.19.0 and LibVEX; rerun with -h for copyright info
+==278== Command: /tmp/unishop-audit.DIqfcE/plain/unishop_tests
+==278==
+[PASS] test_product_regular_initialization
+[PASS] test_regular_cart_subtotal
+[PASS] test_regular_total
+3 tests, 0 failures
+==278==
+==278== HEAP SUMMARY:
+==278==     in use at exit: 0 bytes in 0 blocks
+==278==   total heap usage: 1 allocs, 1 frees, 4,096 bytes allocated
+==278==
+==278== All heap blocks were freed -- no leaks are possible
+==278==
+==278== For lists of detected and suppressed errors, rerun with: -s
+==278== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+=== unishop_cli ===
+==280== Memcheck, a memory error detector
+==280== Copyright (C) 2002-2022, and GNU GPL'd, by Julian Seward et al.
+==280== Using Valgrind-3.19.0 and LibVEX; rerun with -h for copyright info
+==280== Command: /tmp/unishop-audit.DIqfcE/plain/unishop_cli
+==280==
+order=1 total=6498 status=0
+==280==
+==280== HEAP SUMMARY:
+==280==     in use at exit: 0 bytes in 0 blocks
+==280==   total heap usage: 1 allocs, 1 frees, 4,096 bytes allocated
+==280==
+==280== All heap blocks were freed -- no leaks are possible
+==280==
+==280== For lists of detected and suppressed errors, rerun with: -s
+==280== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
