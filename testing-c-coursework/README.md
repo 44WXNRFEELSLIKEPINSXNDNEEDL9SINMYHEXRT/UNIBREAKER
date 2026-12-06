@@ -1,73 +1,44 @@
-Курсовая работа по тестированию, отладке и поиску уязвимостей в программе на языке C с применением ИИ.
+# UniShop
 
-Проект намеренно содержит ошибки разных классов.
+Учебная библиотека и CLI магазина на C11. Результаты курсового аудита, модель угроз и каталог дефектов находятся в [отчёте](audit/REPORT.md). Исходная версия для сравнения — `3655b7c`.
 
-## Требования
+## Сборка
 
-- Linux или WSL2;
-- GCC 11+ и Clang 14+;
-- CMake 3.20+;
-- gcovr, cppcheck, clang-tools, Valgrind;
-- Mull для мутационного тестирования.
+Требуются Linux или WSL2, GCC 11+ или Clang 14+, CMake 3.20+ и заголовки OpenSSL. Для полного аудита дополнительно нужны Python 3.9+, gcovr 5.2+, cppcheck, scan-build, Valgrind и runtime libFuzzer для Clang.
 
 ```bash
-sudo apt install build-essential cmake clang clang-tools cppcheck valgrind python3-pip
-python3 -m pip install gcovr
+cmake -S . -B /tmp/unishop-build -DCMAKE_BUILD_TYPE=Debug
+cmake --build /tmp/unishop-build
+ctest --test-dir /tmp/unishop-build --output-on-failure
+/tmp/unishop-build/unishop_cli
 ```
 
-## Сборка и тесты
+## Аудит
 
 ```bash
-cmake -S . -B build -DCMAKE_BUILD_TYPE=Debug
-cmake --build build
-ctest --test-dir build --output-on-failure
-./build/unishop_cli
+podman build -t unishop-audit -f audit/Containerfile audit
+mkdir -p /tmp/unishop-results
+podman run --rm --network=none --userns=keep-id --security-opt label=disable \
+  -v "$PWD:/source:ro" -v /tmp/unishop-results:/results -w /source \
+  unishop-audit bash scripts/audit.sh /results
 ```
 
-## Санитайзеры
+При наличии инструментов можно выполнить `bash scripts/audit.sh /tmp/unishop-results` на хосте. Вторым аргументом можно выбрать проверку `coverage`, `sanitizers`, `static`, `valgrind`, `fuzz` или `mutation`. Для тестов используются временные каталоги. [HTML-отчёт](audit/results/coverage/index.html), текстовое покрытие и журналы сохранены в `audit/results/`.
+
+### Сравнение двух ревизий
+
+Выполните из корня проекта UniShop.
 
 ```bash
-cmake -S . -B build-san -DENABLE_SANITIZERS=ON -DCMAKE_C_COMPILER=clang
-cmake --build build-san
-ASAN_OPTIONS=detect_leaks=1 UBSAN_OPTIONS=halt_on_error=1 \
-  ctest --test-dir build-san --output-on-failure
+baseline=$(mktemp -d)
+git -C "$(git rev-parse --show-toplevel)" archive 3655b7c:testing-c-coursework |
+  tar -xf - -C "$baseline"
+bash scripts/compare_baseline.sh "$baseline" /tmp/unishop-results
 ```
 
-## Coverage
+## Форматы и контракт API
 
-```bash
-cmake -S . -B build-cov -DENABLE_COVERAGE=ON -DCMAKE_C_COMPILER=gcc
-cmake --build build-cov
-ctest --test-dir build-cov
-mkdir -p coverage
-gcovr -r . build-cov --html-details coverage/index.html --txt \
-  --exclude 'tests/' --branches
-```
-
-## Статический и динамический анализ
-
-```bash
-cppcheck --enable=warning,style,performance,portability --inconclusive \
-  --error-exitcode=1 -Iinclude src
-scan-build --status-bugs cmake --build build
-valgrind --leak-check=full --show-leak-kinds=all \
-  --track-origins=yes --error-exitcode=1 ./build/unishop_tests
-```
-
-## Fuzzing
-
-```bash
-cmake -S . -B build-fuzz -DBUILD_TESTING=OFF -DBUILD_FUZZERS=ON \
-  -DCMAKE_C_COMPILER=clang
-cmake --build build-fuzz
-mkdir -p corpus
-./build-fuzz/fuzz_import corpus -max_total_time=60
-```
-
-## Состав
-
-- `include/unishop/`, `src/` — исходный код программы;
-- `tests/` — минимальный test harness и smoke-тесты;
-- `fuzz/` — стартовая fuzzing-цель.
-
-Проект запускать только в изолированной среде без реальных данных, секретов и повышенных привилегий.
+- Импорт принимает одиночную строку `sku,name,price_cents,stock` до 128 байт включительно. Числа задаются десятичными цифрами. Конечный LF или CRLF допускается. CSV-экспорт предназначен для просмотра каталога и поддерживает кавычки, разделители и переводы строк в текстовых полях.
+- Бинарный формат `USHP` v1 использует порядок байтов big-endian. Заголовок содержит 4 байта magic, 2 байта версии и 2 байта числа записей. Каждая запись начинается с 2 байтов длины полезной нагрузки. В нагрузке находятся длины SKU и имени по 1 байту, цена в 8 байтах, остаток в 4 байтах и обе строки в указанном порядке без терминальных нулей. Загрузка прежнего формата дампов возвращает ошибку формата. Права создаваемых при атомарной записи файлов равны `0600`.
+- `us_cart_subtotal_checked` возвращает код статуса и записывает сумму при успехе. В заказе `order.cart` хранит снимок с товарами по значению. Ссылки `inventory` нужны до оплаты или отмены, поэтому соответствующие товары должны оставаться доступными. Вызовы с общей изменяемой структурой требуют внешней синхронизации.
+- Для выдачи токена восстановления требуется выходной буфер размером `US_TOKEN_MAX`. Время передаётся в секундах Unix. SKU и username нормализуют регистр букв ASCII.
