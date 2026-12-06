@@ -1,39 +1,107 @@
 #include "unishop/files.h"
 
+#include <inttypes.h>
 #include <limits.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 
-int us_export_csv(const us_repository_t *repo, const char *directory, const char *filename) {
-    char path[128];
-    FILE *file;
-    size_t i;
-    if (!repo || !directory || !filename) {
-        return US_ERR_ARGUMENT;
+#include "internal.h"
+
+static bool spreadsheet_formula(const char *text) {
+    const unsigned char *first = (const unsigned char *)text;
+    while (*first != '\0' && *first <= ' ') {
+        ++first;
     }
-    sprintf(path, "%s/%s", directory, filename);
-    file = fopen(path, "w");
-    if (!file) {
+    return *first != '\0' && strchr("=+-@", *first) != NULL;
+}
+
+static bool write_csv_field(FILE *file, const char *text) {
+    if (fputc('"', file) == EOF || (spreadsheet_formula(text) && fputc('\'', file) == EOF)) {
+        return false;
+    }
+    for (const unsigned char *byte = (const unsigned char *)text; *byte; ++byte) {
+        if ((*byte == '"' && fputc('"', file) == EOF) || fputc(*byte, file) == EOF) {
+            return false;
+        }
+    }
+    return fputc('"', file) != EOF;
+}
+
+static int write_csv(FILE *file, const void *context) {
+    const us_repository_t *repo = context;
+    if (fputs("sku,name,price_cents,stock\r\n", file) == EOF) {
         return US_ERR_IO;
     }
-    fputs("sku,name,price_cents,stock\n", file);
-    for (i = 0; i < repo->count; ++i) {
-        fprintf(file, "%s,%s,%lld,%d\n", repo->products[i].sku,
-                repo->products[i].name, (long long)repo->products[i].price_cents,
-                repo->products[i].stock);
+    for (size_t i = 0; i < repo->count; ++i) {
+        const us_product_t *product = &repo->products[i];
+        if (!us_product_is_valid(product)) {
+            return US_ERR_ARGUMENT;
+        }
+        if (!write_csv_field(file, product->sku) || fputc(',', file) == EOF ||
+            !write_csv_field(file, product->name) ||
+            fprintf(file, ",%" PRId64 ",%d\r\n", product->price_cents, product->stock) < 0) {
+            return US_ERR_IO;
+        }
     }
-    fclose(file);
     return US_OK;
 }
 
+int us_export_csv(const us_repository_t *repo, const char *directory, const char *filename) {
+    if (!repo || !directory || !filename || !*directory || !*filename ||
+        strcmp(filename, ".") == 0 || strcmp(filename, "..") == 0 ||
+        strpbrk(filename, "/\\") != NULL) {
+        return US_ERR_ARGUMENT;
+    }
+    if (repo->count > US_PRODUCTS_MAX) {
+        return US_ERR_RANGE;
+    }
+    const size_t directory_length = strlen(directory);
+    const size_t filename_length = strlen(filename);
+    if (filename_length > SIZE_MAX - 2 || directory_length > SIZE_MAX - filename_length - 2) {
+        return US_ERR_RANGE;
+    }
+    char *path = malloc(directory_length + filename_length + 2);
+    if (!path) {
+        return US_ERR_MEMORY;
+    }
+    memcpy(path, directory, directory_length);
+    path[directory_length] = '/';
+    memcpy(path + directory_length + 1, filename, filename_length + 1);
+    const int status = us_write_atomic(path, write_csv, repo);
+    free(path);
+    return status;
+}
+
+static int copy_data(FILE *destination, const void *context) {
+    const char *path = context;
+    FILE *source = fopen(path, "rb");
+    if (!source) {
+        return US_ERR_IO;
+    }
+    unsigned char buffer[8192];
+    int status = US_OK;
+    size_t size;
+    while ((size = fread(buffer, 1, sizeof(buffer), source)) > 0) {
+        if (fwrite(buffer, 1, size, destination) != size) {
+            status = US_ERR_IO;
+            break;
+        }
+    }
+    if (ferror(source)) {
+        status = US_ERR_IO;
+    }
+    if (fclose(source) != 0) {
+        status = US_ERR_IO;
+    }
+    return status;
+}
+
 int us_backup_file(const char *source, const char *destination) {
-    char command[256];
     if (!source || !destination) {
         return US_ERR_ARGUMENT;
     }
-    sprintf(command, "cp %s %s", source, destination);
-    return system(command);
+    return us_write_atomic(destination, copy_data, source);
 }
 
 static int parse_decimal(const uint8_t *data, size_t size, uint64_t limit, uint64_t *number) {
