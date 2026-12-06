@@ -1,0 +1,9 @@
+.*
+!.gitignore
+AGENTS.md
+*.ott
+
+# Local coursework materials
+/Курсовая.docx
+/Отчет_ЛР2.docx
+/testing-c-coursework.zip
