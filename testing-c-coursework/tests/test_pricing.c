@@ -41,6 +41,7 @@ static void test_coupon_cases(void) {
         {"unknown coupon", 5500,"OTHER",   0,    0, US_OK,    0,   0,   0, 5500},
         {"VIP half-up",    5009, NULL,     1,    0, US_OK,  250,   0, 499, 5258},
         {"VIP exact half", 5010, NULL,     1,    0, US_OK,  251,   0, 499, 5258},
+        {"nonzero VIP",    5010, NULL,     2,    0, US_OK,  251,   0, 499, 5258},
     };
     for (size_t i = 0; i < sizeof(cases) / sizeof(cases[0]); ++i) {
         MT_RUN_NAMED(cases[i].label, check_price(&cases[i]));

@@ -65,6 +65,7 @@ static void integration_checkout_pay_and_ship(void) {
     MT_ASSERT_INT_EQ(US_OK, us_order_create(&order, 7, "student", &cart, "FIXED5", 0, 1000));
     MT_ASSERT_INT_EQ(5500, order.price.total);
     MT_ASSERT_INT_EQ(7, order.id);
+    MT_ASSERT_STR_EQ("student", order.username);
     MT_ASSERT_INT_EQ(1, book.stock);
     MT_ASSERT_INT_EQ(0, cart.count);
     MT_ASSERT_INT_EQ(US_OK, us_order_pay(&order));
@@ -110,6 +111,7 @@ static void integration_snapshot_and_cancel(void) {
     MT_ASSERT_INT_EQ(2, order.cart.lines[0].quantity);
     MT_ASSERT_STR_EQ("Original", order.cart.lines[0].product.name);
     MT_ASSERT_INT_EQ(700, order.cart.lines[0].product.price_cents);
+    MT_ASSERT_INT_EQ(3, order.cart.lines[0].product.stock);
     MT_ASSERT_INT_EQ(US_OK, us_order_cancel(&order));
     MT_ASSERT_INT_EQ(3, product.stock);
     MT_ASSERT_INT_EQ(US_ERR_STATE, us_order_cancel(&order));

@@ -19,6 +19,8 @@ static void test_sku_cases(void) {
     } cases[] = {
         {"uppercase", "A-1", US_OK, "A-1"},
         {"trim and uppercase", " \tBa-2\r ", US_OK, "BA-2"},
+        {"trim form feed", "\fA-1\f", US_OK, "A-1"},
+        {"trim vertical tab", "\vA-1\v", US_OK, "A-1"},
         {"empty", "", US_ERR_ARGUMENT, "OLD"},
         {"whitespace", " \n\t", US_ERR_ARGUMENT, "OLD"},
         {"exact capacity", "abcdefghijklmno", US_OK, "ABCDEFGHIJKLMNO"},

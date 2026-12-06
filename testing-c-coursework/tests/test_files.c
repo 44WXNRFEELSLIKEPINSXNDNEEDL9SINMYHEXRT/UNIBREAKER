@@ -45,7 +45,7 @@ static void test_csv_escaping(void) {
     us_repository_t repo = {
         .count = 6,
         .products = {
-            {.sku = "A,1", .name = "A \"quoted\"\nname", .price_cents = 12, .stock = 1},
+            {.sku = "A,1", .name = "A \"quoted\"\nname", .price_cents = INT64_MAX, .stock = 1},
             {.sku = "=PART", .name = "\t=example"},
             {.sku = "B", .name = "+example"},
             {.sku = "C", .name = "-example"},
@@ -58,7 +58,7 @@ static void test_csv_escaping(void) {
     MT_ASSERT_INT_EQ(US_OK, us_export_csv(&repo, directory, "escaped.csv"));
     static const unsigned char expected[] =
         "sku,name,price_cents,stock\r\n"
-        "\"A,1\",\"A \"\"quoted\"\"\nname\",12,1\r\n"
+        "\"A,1\",\"A \"\"quoted\"\"\nname\",9223372036854775807,1\r\n"
         "\"'=PART\",\"'\t=example\",0,0\r\n"
         "\"B\",\"'+example\",0,0\r\n"
         "\"C\",\"'-example\",0,0\r\n"
