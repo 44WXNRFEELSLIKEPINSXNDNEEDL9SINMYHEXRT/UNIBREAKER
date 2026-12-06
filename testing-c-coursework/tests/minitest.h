@@ -21,12 +21,14 @@ static int mt_tests = 0;
 #define MT_ASSERT_STR_EQ(expected, actual) \
     MT_ASSERT_TRUE(strcmp((expected), (actual)) == 0)
 
-#define MT_RUN(test_fn) do { \
+#define MT_RUN_NAMED(name, test_call) do { \
     int before = mt_failures; \
     mt_tests++; \
-    test_fn(); \
-    printf("[%s] %s\n", before == mt_failures ? "PASS" : "FAIL", #test_fn); \
+    test_call; \
+    printf("[%s] %s\n", before == mt_failures ? "PASS" : "FAIL", (name)); \
 } while (0)
+
+#define MT_RUN(test_fn) MT_RUN_NAMED(#test_fn, test_fn())
 
 #define MT_RESULT() (printf("%d tests, %d failures\n", mt_tests, mt_failures), \
                      mt_failures == 0 ? 0 : 1)
