@@ -20,6 +20,7 @@ add_library(unishop
     src/order.c
     src/storage.c
     src/files.c
+    src/file_io.c
 )
 target_include_directories(unishop PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/include)
 target_compile_options(unishop PRIVATE -Wall -Wextra -Wpedantic -Wconversion -Wshadow)
