@@ -21,7 +21,7 @@ typedef enum {
 #define US_NAME_MAX 64
 #define US_USER_MAX 32
 #define US_EMAIL_MAX 96
-#define US_TOKEN_MAX 32
+#define US_TOKEN_MAX 33
 #define US_CART_MAX 16
 #define US_USERS_MAX 16
 #define US_PRODUCTS_MAX 32

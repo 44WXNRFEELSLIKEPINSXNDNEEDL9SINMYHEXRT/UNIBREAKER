@@ -4,13 +4,17 @@
 #include <time.h>
 #include "common.h"
 
+#define US_SALT_BYTES 16
+#define US_DIGEST_BYTES 32
+
 typedef struct {
     char username[US_USER_MAX];
-    char password_hash[65];
+    unsigned char password_salt[US_SALT_BYTES];
+    unsigned char password_hash[US_DIGEST_BYTES];
     char email[US_EMAIL_MAX];
     unsigned failed_attempts;
     time_t locked_until;
-    char reset_token[US_TOKEN_MAX];
+    unsigned char reset_digest[US_DIGEST_BYTES];
     time_t reset_expires;
 } us_user_t;
 

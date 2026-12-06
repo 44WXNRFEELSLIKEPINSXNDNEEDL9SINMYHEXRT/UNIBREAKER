@@ -10,6 +10,8 @@ option(ENABLE_SANITIZERS "Enable ASan and UBSan" OFF)
 option(ENABLE_COVERAGE "Enable GCC coverage instrumentation" OFF)
 option(BUILD_FUZZERS "Build libFuzzer target with Clang" OFF)
 
+find_package(OpenSSL REQUIRED COMPONENTS Crypto)
+
 add_library(unishop
     src/product.c
     src/cart.c
@@ -21,7 +23,7 @@ add_library(unishop
 )
 target_include_directories(unishop PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/include)
 target_compile_options(unishop PRIVATE -Wall -Wextra -Wpedantic -Wconversion -Wshadow)
-target_link_libraries(unishop PUBLIC m)
+target_link_libraries(unishop PRIVATE OpenSSL::Crypto)
 
 if(ENABLE_SANITIZERS)
     target_compile_options(unishop PUBLIC -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined)
@@ -50,6 +52,7 @@ if(BUILD_TESTING)
     add_unishop_test(test_cart tests/test_cart.c)
     add_unishop_test(test_pricing tests/test_pricing.c)
     add_unishop_test(test_order tests/test_order.c)
+    add_unishop_test(test_auth tests/test_auth.c)
     add_test(NAME unishop_cli_smoke COMMAND unishop_cli)
     set_tests_properties(unishop_cli_smoke PROPERTIES PASS_REGULAR_EXPRESSION
                          "order=1 total=6498 status=0")
