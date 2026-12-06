@@ -1,0 +1,13 @@
+KILLED   reserve_excludes_equal: test_reserve_all_stock
+SURVIVED sku_drops_form_feed
+SURVIVED sku_drops_vertical_tab
+KILLED   cart_replaces_quantity: test_add_duplicate
+KILLED   remove_missing_fails: test_remove_idempotent
+KILLED   save10_excludes_threshold: at SAVE10
+SURVIVED vip_requires_one
+KILLED   tax_rounds_down: SAVE10 half-up, VIP exact half, half-cent tax
+KILLED   shipping_excludes_threshold: at free shipping
+SURVIVED order_truncates_username
+SURVIVED order_omits_snapshot_stock
+SURVIVED csv_narrows_price
+Killed 6/12; survived 6/12
